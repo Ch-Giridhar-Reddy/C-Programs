@@ -1,0 +1,32 @@
+/* 3. The bank’s security system needs to verify cheque numbers entered by customers. A
+cheque number is considered unusual if it is a palindrome Such numbers are rare and may
+be flagged for a special security check as they are often used for memorable or special
+transactions.
+ Input : A single positive integer n (1 ≤ n ≤ 10⁶)
+ Output: It is a palindrome or It is not a palindrome */
+
+
+#include <stdio.h>
+
+int main() {
+    int n, original_num, rev = 0, digit;
+
+    printf("Enter Cheque Number : ");
+    scanf("%d", &n);
+    original_num = n;
+
+    while (n > 0) {
+        digit = n % 10;
+        rev = rev * 10 + digit;
+        n = n / 10;
+    }
+
+    if (rev == original_num) {
+        printf("It is a palindrome.\n");
+    }
+    else {
+        printf("It is not a palindrome.\n");
+    }
+
+    return 0;
+}

@@ -1,0 +1,28 @@
+/* 4. In a biometrics research lab, scientists often need to calculate the number of possible
+arrangements of fingerprints in a dataset. The number of arrangements for n unique
+fingerprints is given by the factorial of n. To make the process efficient and easier to
+maintain, they decide to implement the factorial calculation using a recursive function in C.
+ Input: A single non-negative integer n (0 ≤ n ≤ 20).
+ Output: A single line displaying Factorial of n = <value>. */
+
+
+#include <stdio.h>
+
+long long fact(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return (long long)n * fact(n - 1);
+}
+
+void main() {
+    int n;
+    printf("Enter a non-negative integer (0-20): ");
+    scanf("%d", &n);
+
+    if (n >= 0 && n <= 20) {
+        printf("Factorial of %d = %lld\n", n, fact(n));
+    } else {
+        printf("Invalid Input : Number out of Range.\n");
+    }
+}

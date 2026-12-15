@@ -1,0 +1,49 @@
+/* 6. The central branch of Secure Bank receives daily transaction amounts from its various
+ATMs.
+Before generating end-of-day reports, the transaction amounts must be sorted in ascending
+order for easier auditing and anomaly detection.
+ Input:
+• The first line contains an integer n (1 ≤ n ≤ 10⁴) — the number of transactions.
+• The second line contains n space-separated integers representing the transaction
+amounts.
+ Output:
+• A single line displaying the sorted transaction amounts in ascending order, separated
+by spaces. */
+
+
+#include <stdio.h>
+
+int main() {
+    int i, j, n, temp;
+    printf("Enter number of transactions: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    printf("Enter %d transaction amounts: ", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("\nOriginal transaction list:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    for (i = 1; i < n; i++) {
+        for (j = 0; j < n - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+                temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nSorted Transaction list:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+    return 0;
+}

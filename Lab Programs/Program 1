@@ -1,0 +1,52 @@
+/*1. Write a C program to compute the roots of a quadratic equation by accepting the
+coefficients a, b, and c from the user. The program should calculate the discriminant and
+determine the nature of the roots (real and distinct, real and equal, or complex), then
+compute and display the roots with appropriate messages.
+ Input: Three space-separated floating-point numbers representing the coefficients a, b,
+ and c (−10³ ≤ a, b, c ≤ 10³ and a ≠ 0).
+ Output: A message indicating the type of roots, followed by the computed roots rounded
+ to two decimal places. If the roots are complex, display both real and imaginary parts. */
+
+
+
+
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double discriminant, root1, root2, real, imag;
+    float a, b, c;
+
+    printf("Enter coefficients a, b and c: ");
+    scanf("%f %f %f", &a, &b, &c);
+
+    if (a == 0) {
+        printf("Coefficient 'a' cannot be zero.\n");
+        return 1;
+    }
+
+    discriminant = (b * b) - (4 * a * c);
+
+    if (discriminant > 0) {
+        root1 = (-b + sqrt(discriminant)) / (2 * a);
+        root2 = (-b - sqrt(discriminant)) / (2 * a);
+        printf("The roots are real and distinct.\n");
+        printf("Root 1 = %.2f\n", root1);
+        printf("Root 2 = %.2f\n", root2);
+    }
+    else if (discriminant == 0) {
+        root1 = -b / (2 * a);
+        printf("The Roots are Real and Equal.\n");
+        printf("Root 1 = Root 2 = %.2f\n", root1);
+    }
+    else {
+        real = -b / (2 * a);
+        imag = sqrt(-discriminant) / (2 * a);
+        printf("The Roots are complex.\n");
+        printf("Root 1 = %.2f + %.2fi\n", real, imag);
+        printf("Root 2 = %.2f - %.2fi\n", real, imag);
+    }
+
+    return 0;
+}

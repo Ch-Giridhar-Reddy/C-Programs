@@ -1,0 +1,49 @@
+/* 5. In a university library, all book IDs are stored in ascending order in the database.
+When a student enters a book ID to search, the system must quickly check if the book exists
+in the catalog and display its position in the list if found. If the book ID does not exist,
+display a message indicating the book is not available.
+ Input:
+• First line: Integer n (number of books in the catalog, 1 ≤ n ≤ 10⁵)
+• Second line: n space-separated sorted integers (book IDs)
+• Third line: Integer key (the book ID to search)
+ Output:
+• Book found at position <index> (0-based index) if the book exists.
+• Book not found if it doesn’t exist. */
+
+
+
+#include <stdio.h>
+
+void main() {
+    int n, key;
+    printf("Enter the number of books in the catalog: ");
+    scanf("%d", &n);
+
+    int arr[n];
+    printf("Enter %d sorted book IDs: ", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter the book ID to search: ");
+    scanf("%d", &key);
+
+    int low = 0, high = n - 1, flag = 0;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (arr[mid] == key) {
+            printf("Book found at position (index) %d\n", mid);
+            flag = 1;
+            break;
+        } else if (arr[mid] < key) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (flag != 1) {
+        printf("Book not found.\n");
+    }
+}

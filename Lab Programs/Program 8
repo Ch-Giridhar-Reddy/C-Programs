@@ -1,0 +1,77 @@
+/* 8. In a railway reservation system, the seat allocation data for each train is stored in a matrix
+format.
+• The first matrix contains the number of seats booked for each coach on different
+routes.
+• The second matrix contains the fare per seat for each coach type on each route.
+ To calculate the total fare collected for every coach-route combination, the system
+ multiplies these two matrices. Write a program using functions to perform this matrix
+ multiplication. The program should:
+• Read the dimensions and elements of two matrices.
+• Verify that the number of columns in the first matrix equals the number of rows in the
+second matrix (matrix multiplication rule).
+• if valid, multiply the matrices and display the resulting matrix.
+• If invalid, display "Matrix multiplication not possible".
+ Input:
+• First line: two integers m1 and n1 (1 ≤ m1, n1 ≤ 100), the dimensions of the first matrix.
+• Next m1 lines: each containing n1 space-separated integers (booked seats matrix).
+• Next line: two integers m2 and n2 (1 ≤ m2, n2 ≤ 100), the dimensions of the second
+matrix.
+• Next m2 lines: each containing n2 space-separated integers (fare per seat matrix).
+ Output:
+• If multiplication is possible (n1 == m2), print the product matrix with m1 rows and n2
+columns, each row on a new line with space-separated integers.
+• Otherwise, print "Matrix multiplication not possible". */
+
+
+
+
+#include <stdio.h>
+
+int main() {
+    int m1, n1, m2, n2;
+    int r, c, k;
+
+    printf("Enter rows and columns of first matrix (1-100): ");
+    scanf("%d %d", &m1, &n1);
+    int seats[m1][n1];
+    printf("Enter elements of first matrix:\n");
+    for (r = 0; r < m1; r++) {
+        for (c = 0; c < n1; c++) {
+            scanf("%d", &seats[r][c]);
+        }
+    }
+
+    printf("Enter rows and columns of second matrix (1-100): ");
+    scanf("%d %d", &m2, &n2);
+    int fare[m2][n2];
+    printf("Enter elements of second matrix:\n");
+    for (r = 0; r < m2; r++) {
+        for (c = 0; c < n2; c++) {
+            scanf("%d", &fare[r][c]);
+        }
+    }
+
+    if (n1 != m2) {
+        printf("Matrix multiplication not possible\n");
+        return 0;
+    }
+
+    int totalFare[m1][n2];
+    for (r = 0; r < m1; r++) {
+        for (c = 0; c < n2; c++) {
+            totalFare[r][c] = 0;
+            for (k = 0; k < n1; k++) {
+                totalFare[r][c] += seats[r][k] * fare[k][c];
+            }
+        }
+    }
+
+    for (r = 0; r < m1; r++) {
+        for (c = 0; c < n2; c++) {
+            printf("%d ", totalFare[r][c]);
+            }
+        printf("\n");
+    }
+
+    return 0;
+}

@@ -1,0 +1,59 @@
+/* 2. You are developing a billing software module for an electricity supply company "Green
+Volt Power Services". The program will help the company’s customer service department
+quickly calculate monthly electricity bills for individual customers.
+ The billing follows the company's tariff policy:
+i) First 200 units: ₹0.80 per unit
+ii) Next 100 units (201–300): ₹0.90 per unit
+iii) Beyond 300 units: ₹1.00 per unit
+iv) Minimum meter charge: ₹100 for all customers (regardless of usage)
+v) Surcharge: If the energy cost (excluding meter charge) exceeds ₹400, add a 15%
+surcharge on that cost.
+ Input: A string representing the customer’s name (no spaces)
+ Output: An integer representing the units consumed */
+
+
+
+#include <stdio.h>
+
+int main() {
+    char customer_name[100];
+    int units;
+    float energycost = 0, surcharge = 0, totalbill = 0;
+    const float METER_CHARGE = 100;
+
+    printf("Enter Customer Name : ");
+    scanf("%s", customer_name);
+    printf("Enter Units consumed : ");
+    scanf("%d", &units);
+
+    if (units < 0) {
+        printf("Units consumed cannot be negative.");
+        return 1;
+    }
+
+    if (units <= 200) {
+        energycost = units * 0.80;
+    }
+    else if (units <= 300) {
+        energycost = (200 * 0.80) + ((units - 200) * 0.90);
+    }
+    else {
+        energycost = (200 * 0.80) + (100 * 0.90) + ((units - 300) * 1.00);
+    }
+
+    if (energycost > 400) {
+        surcharge = energycost * 0.15;
+    }
+
+    totalbill = energycost + surcharge + METER_CHARGE;
+
+    printf("\n-- Green Volt Power Services --\n");
+    printf("Customer Name : %s\n", customer_name);
+    printf("Units consumed : %d\n", units);
+    printf("Energy Cost : Rs %.2f\n", energycost);
+    printf("Surcharge Applied : Rs %.2f\n", surcharge);
+    printf("Minimum Meter charge : Rs %.2f\n", METER_CHARGE);
+    printf("Total Electricity Bill : Rs %.2f\n", totalbill);
+
+    return 0;
+}
