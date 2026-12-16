@@ -75,3 +75,91 @@ int main() {
 
     return 0;
 }
+
+
+
+/* Using UDFs */
+#include <stdio.h>
+
+int isRangeValid(int rows, int cols) {
+    return rows >= 1 && rows <= 100 && cols >= 1 && cols <= 100;
+}
+
+int canMultiply(int cols1, int rows2) {
+    return cols1 == rows2;
+}
+
+void multiplyMatrices(
+    int m1,
+    int n1,
+    int n2,
+    int seats[m1][n1],
+    int fare[n1][n2],
+    int totalFare[m1][n2]
+) {
+    for (int r = 0; r < m1; r++) {
+        for (int c = 0; c < n2; c++) {
+            totalFare[r][c] = 0;
+            for (int k = 0; k < n1; k++) {
+                totalFare[r][c] += seats[r][k] * fare[k][c];
+            }
+        }
+    }
+}
+
+void printMatrix(int rows, int cols, int mat[rows][cols]) {
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            if (c > 0) {
+                printf(" ");
+            }
+            printf("%d", mat[r][c]);
+        }
+        printf("\n");
+    }
+}
+
+int main(void) {
+    int m1, n1, m2, n2;
+
+    if (scanf("%d %d", &m1, &n1) != 2) {
+        return 0;
+    }
+    if (!isRangeValid(m1, n1)) {
+        printf("Matrix multiplication not possible\n");
+        return 0;
+    }
+
+    int seats[m1][n1];
+    for (int r = 0; r < m1; r++) {
+        for (int c = 0; c < n1; c++) {
+            scanf("%d", &seats[r][c]);
+        }
+    }
+
+    if (scanf("%d %d", &m2, &n2) != 2) {
+        return 0;
+    }
+    if (!isRangeValid(m2, n2)) {
+        printf("Matrix multiplication not possible\n");
+        return 0;
+    }
+
+    int fare[m2][n2];
+    for (int r = 0; r < m2; r++) {
+        for (int c = 0; c < n2; c++) {
+            scanf("%d", &fare[r][c]);
+        }
+    }
+
+    if (!canMultiply(n1, m2)) {
+        printf("Matrix multiplication not possible\n");
+        return 0;
+    }
+
+    int totalFare[m1][n2];
+    multiplyMatrices(m1, n1, n2, seats, fare, totalFare);
+    printMatrix(m1, n2, totalFare);
+
+    return 0;
+}
