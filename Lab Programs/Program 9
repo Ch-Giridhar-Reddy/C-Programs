@@ -1,0 +1,121 @@
+/* 9.Use structures and write a program to manage performance data for cricket academy
+players, storing their ID, name, score, and skill level. The program should read details for N
+players, compute the overall average score, assign skill levels based on performance ranges,
+display the average and category-wise counts, list all players with their details, and identify
+the top three performers.
+Input:
+The first line contains an integer N representing the number of players (1 ≤ N ≤ 100).
+The next N lines each contain three values: an integer player_id (unique player ID), a string
+player_name (the player's full name, underscores allowed for spaces), and an integer score
+(runs scored in the match, 0 ≤ score ≤ 100).
+
+ Output:
+ The program should display:
+1. The overall average score (rounded to two decimal places).
+2. The number of players in each skill level category (Elite, Advanced, Intermediate,
+Beginner).
+3. A detailed list of all players showing ID, name, score, and skill level.
+4. The top three performers with their names and scores in descending order. */
+
+
+#include <stdio.h>
+#include <string.h>
+
+struct Player {
+    int id;
+    char name[100];
+    int score;
+    char skill_level[20];
+};
+
+void assign_skill_level(int score, char level[]) {
+    if (score >= 80) {
+        strcpy(level, "Elite");
+    } else if (score >= 60) {
+        strcpy(level, "Advanced");
+    } else if (score >= 40) {
+        strcpy(level, "Intermediate");
+    } else {
+        strcpy(level, "Beginner");
+    }
+}
+
+int main(void) {
+    int n;
+    printf("Enter the number of players (1 to 100): ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > 100) {
+        printf("Invalid number of players. Please enter a number from 1 to 100.\n");
+        return 1;
+    }
+
+    struct Player players[100];
+    int total_score = 0;
+    int elite_count = 0;
+    int advanced_count = 0;
+    int intermediate_count = 0;
+    int beginner_count = 0;
+
+    printf("\nEnter each player as: ID Name Score\n");
+    printf("Use underscores instead of spaces in names (example: 101 Rahul_Dravid 75).\n");
+    printf("Enter scores between 0 and 100.\n\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter details for player %d of %d (ID Name Score): ", i + 1, n);
+        scanf("%d %99s %d", &players[i].id, players[i].name, &players[i].score);
+
+        assign_skill_level(players[i].score, players[i].skill_level);
+        total_score = total_score + players[i].score;
+
+        if (strcmp(players[i].skill_level, "Elite") == 0) {
+            elite_count++;
+        } else if (strcmp(players[i].skill_level, "Advanced") == 0) {
+            advanced_count++;
+        } else if (strcmp(players[i].skill_level, "Intermediate") == 0) {
+            intermediate_count++;
+        } else {
+            beginner_count++;
+        }
+    }
+
+    float average_score = (float)total_score / n;
+
+    struct Player sorted[100];
+    for (int i = 0; i < n; i++) {
+        sorted[i] = players[i];
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (sorted[j].score < sorted[j + 1].score) {
+                struct Player temp = sorted[j];
+                sorted[j] = sorted[j + 1];
+                sorted[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n--- Academy Performance Report ---\n");
+    printf("1. Overall Average Score: %.2f\n", average_score);
+
+    printf("\n2. Players by Skill Level:\n");
+    printf("   Elite (80-100):       %d\n", elite_count);
+    printf("   Advanced (60-79):     %d\n", advanced_count);
+    printf("   Intermediate (40-59): %d\n", intermediate_count);
+    printf("   Beginner (0-39):      %d\n", beginner_count);
+
+    printf("\n3. All Players:\n");
+    for (int i = 0; i < n; i++) {
+        printf("   ID: %d | Name: %s | Score: %d | Skill Level: %s\n",
+               players[i].id, players[i].name, players[i].score, players[i].skill_level);
+    }
+// use top count to prevent garbage value when n < 3
+    int top_count = n < 3 ? n : 3;
+    printf("\n4. Top %d Performers:\n", top_count);
+    for (int i = 0; i < top_count; i++) {
+        printf("   %d. %s - %d\n", i + 1, sorted[i].name, sorted[i].score);
+    }
+
+    return 0;
+}
