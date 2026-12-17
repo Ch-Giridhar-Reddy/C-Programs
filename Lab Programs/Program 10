@@ -1,0 +1,57 @@
+/*10.In a manufacturing quality control system, engineers measure the lengths of n machine
+parts in millimeters to ensure they meet design specifications.To analyze production
+consistency, the system must compute:
+1. The total length of all measured parts.
+2. The average length (mean).
+3. The standard deviation to determine variation in part sizes.
+ Write a C program using pointers to store the measurements in an array and perform all
+ calculations using pointer arithmetic.
+Input:
+• First line: An integer n (1 ≤ n ≤ 1000) — number of parts measured.
+• Second line: n space-separated real numbers representing the lengths of the parts (in
+mm).
+Output:
+• Sum = <value>
+• Mean = <value>
+• Standard Deviation = <value>(All values rounded to two decimal places.*/
+
+
+
+
+#include <stdio.h>
+#include <math.h>
+
+int main(void) {
+    int n;
+    double lengths[1000];
+    double *ptr = lengths;
+
+    printf("Enter the number of parts (1 to 1000): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 1000) {
+        printf("Invalid number of parts.\n");
+        return 1;
+    }
+
+    printf("Enter %d part lengths in mm separated by spaces: ", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%lf", ptr + i);
+    }
+
+    double sum = 0.0;
+    for (int i = 0; i < n; i++) {
+        sum += *(ptr + i);
+    }
+
+    double mean = sum / n;
+
+    double sq_diff_sum = 0.0;
+    for (int i = 0; i < n; i++) {
+        double diff = *(ptr + i) - mean;
+        sq_diff_sum += diff * diff;
+    }
+
+    double std_dev = (n > 1) ? sqrt(sq_diff_sum / (n - 1)) : 0.0;
+    printf("Sum = %.2f \n Mean = %.2f\nStandard Deviation = %.2f\n", sum, mean,std_dev);
+
+    return 0;
+}
