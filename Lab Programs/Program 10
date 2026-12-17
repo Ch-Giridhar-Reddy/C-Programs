@@ -21,37 +21,38 @@ Output:
 #include <stdio.h>
 #include <math.h>
 
-int main(void) {
-    int n;
+int main() {
+    int n,i;
     double lengths[1000];
-    double *ptr = lengths;
+    double *p = lengths;
 
     printf("Enter the number of parts (1 to 1000): ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > 1000) {
+    scanf("%d", &n);
+    if( n < 1 || n > 1000) {
         printf("Invalid number of parts.\n");
         return 1;
     }
 
     printf("Enter %d part lengths in mm separated by spaces: ", n);
-    for (int i = 0; i < n; i++) {
-        scanf("%lf", ptr + i);
+    for (i = 0; i < n; i++) {
+        scanf("%lf", p + i);
     }
 
     double sum = 0.0;
-    for (int i = 0; i < n; i++) {
-        sum += *(ptr + i);
+    for (i = 0; i < n; i++) {
+        sum += *(p + i);
     }
 
     double mean = sum / n;
 
-    double sq_diff_sum = 0.0;
-    for (int i = 0; i < n; i++) {
-        double diff = *(ptr + i) - mean;
-        sq_diff_sum += diff * diff;
+    double sum_square_diff = 0.0;
+    for (i = 0; i < n; i++) {
+        double diff = *(p + i) - mean;
+        sum_square_diff += diff * diff;
     }
 
-    double std_dev = (n > 1) ? sqrt(sq_diff_sum / (n - 1)) : 0.0;
-    printf("Sum = %.2f \n Mean = %.2f\nStandard Deviation = %.2f\n", sum, mean,std_dev);
+    double std_deviation = (n > 1) ? sqrt(sum_square_diff / (n - 1)) : 0.0;
+    printf("Sum = %.2f \n Mean = %.2f\nStandard Deviation = %.2f\n", sum, mean,std_deviation);
 
     return 0;
 }
